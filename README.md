@@ -12,8 +12,8 @@ A lightweight Windows system tray application that provides an instant full-scre
 ## Quick Start
 
 0. Run **blackscreen.exe** to have it running in the background
-1. Press **F14** to show/hide the black screen
-2. Press **ESC** or **F14** to hide the black screen
+1. Press **F14** (or left-click the tray icon) to show/hide the black screen
+2. Press **ESC**, **F14**, or click the screen to hide the black screen
 3. Right-click the system tray icon for menu options
 4. Select "Exit" from tray menu to quit
 
@@ -25,6 +25,12 @@ A lightweight Windows system tray application that provides an instant full-scre
 - **windres** (Windows Resource Compiler)
 
 ### Build Instructions
+
+```bash
+make
+```
+
+Or manually:
 
 ```bash
 # 1. Compile the resource file
@@ -53,8 +59,8 @@ x86_64-w64-mingw32-gcc app.c resource.o -o blackscreen.exe -lgdi32 -luser32 -lsh
 
 | Action | Method |
 |--------|--------|
-| **Toggle Black Screen** | Press F14 key |
-| **Hide Black Screen** | Press ESC or F14 key (when visible) |
+| **Toggle Black Screen** | Press F14 key, or left-click the tray icon |
+| **Hide Black Screen** | Press ESC or F14, or click the black screen |
 | **Show Context Menu** | Right-click tray icon |
 | **Exit Application** | Select "Exit" from tray menu |
 
