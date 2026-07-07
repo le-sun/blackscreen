@@ -13,7 +13,7 @@ A lightweight Windows system tray application that provides an instant full-scre
 
 0. Run **blackscreen.exe** to have it running in the background
 1. Press **F14** (or left-click the tray icon) to show/hide the black screen
-2. Press **ESC**, **F14**, or click the screen to hide the black screen
+2. Press **ESC** or **F14** to hide the black screen
 3. Right-click the system tray icon for menu options
 4. Select "Exit" from tray menu to quit
 
@@ -60,7 +60,7 @@ x86_64-w64-mingw32-gcc app.c resource.o -o blackscreen.exe -lgdi32 -luser32 -lsh
 | Action | Method |
 |--------|--------|
 | **Toggle Black Screen** | Press F14 key, or left-click the tray icon |
-| **Hide Black Screen** | Press ESC or F14, or click the black screen |
+| **Hide Black Screen** | Press ESC or F14 (when visible) |
 | **Show Context Menu** | Right-click tray icon |
 | **Exit Application** | Select "Exit" from tray menu |
 
