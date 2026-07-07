@@ -104,12 +104,6 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             break;
 
-        case WM_LBUTTONDOWN:
-            if (g_isBlackScreenVisible) {
-                ToggleBlackScreen(hwnd);
-            }
-            break;
-
         case WM_SETCURSOR:
             // Hide the cursor while the black screen is up
             if (g_isBlackScreenVisible) {
