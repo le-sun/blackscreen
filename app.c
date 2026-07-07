@@ -13,11 +13,20 @@ NOTIFYICONDATA nid = {0};
 BOOL g_isBlackScreenVisible = FALSE;
 HMENU g_hTrayMenu = NULL;  // Reusable menu
 
+void SizeToScreen(HWND hwnd) {
+    SetWindowPos(hwnd, HWND_TOPMOST, 0, 0,
+                 GetSystemMetrics(SM_CXSCREEN),
+                 GetSystemMetrics(SM_CYSCREEN),
+                 SWP_NOACTIVATE);
+}
+
 void ToggleBlackScreen(HWND hwnd) {
     if (g_isBlackScreenVisible) {
         ShowWindow(hwnd, SW_HIDE);
         g_isBlackScreenVisible = FALSE;
     } else {
+        // Resolution or scaling may have changed since the window was created
+        SizeToScreen(hwnd);
         ShowWindow(hwnd, SW_SHOW);
         SetForegroundWindow(hwnd);
         g_isBlackScreenVisible = TRUE;
@@ -131,6 +140,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     (void)hPrevInstance;
     (void)lpCmdLine;
     (void)nCmdShow;
+
+    // Opt out of DPI virtualization so GetSystemMetrics returns real pixels;
+    // otherwise the overlay can miss part of the screen at >100% scaling.
+    // Per-monitor-v2 needs Win10 1703+, so resolve it dynamically and fall
+    // back to system DPI awareness (Vista+) on older systems.
+    typedef BOOL (WINAPI *SetDpiCtxFn)(HANDLE);
+    SetDpiCtxFn setDpiCtx = (SetDpiCtxFn)(void *)GetProcAddress(
+        GetModuleHandle("user32.dll"), "SetProcessDpiAwarenessContext");
+    if (!setDpiCtx || !setDpiCtx((HANDLE)-4 /* PER_MONITOR_AWARE_V2 */)) {
+        SetProcessDPIAware();
+    }
 
     // Only allow one instance (two would fight over the tray icon and hotkey)
     HANDLE hMutex = CreateMutex(NULL, FALSE, "BlackScreenSingleInstanceMutex");
